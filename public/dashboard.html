@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>DEFENDLY | Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:#eee;font-family:Arial,sans-serif}
+button{font:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d0d0d;border-right:1px solid #222;padding:25px 16px;position:fixed;inset:0 auto 0 0}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;padding:5px 12px 30px}
+.logo span{color:#777}
+.label{font-size:10px;color:#666;letter-spacing:2px;padding:15px 12px 10px}
+.nav{display:flex;align-items:center;gap:12px;padding:13px 12px;margin:4px 0;color:#999;text-decoration:none;border-radius:7px;font-size:14px;cursor:pointer}
+.nav:hover,.nav.active{background:#202020;color:white}
+.nav.active{border:1px solid #333}
+.bottom{position:absolute;bottom:20px;left:16px;right:16px;border-top:1px solid #222;padding-top:15px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:30px 38px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222;padding-bottom:22px}
+.top small{color:#777}
+.profile{border:1px solid #292929;padding:10px 14px;border-radius:8px;color:#aaa;font-size:12px}
+.content{max-width:1200px;margin:35px auto}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+h1{font-size:28px}
+.muted{color:#777;font-size:13px;margin-top:8px}
+.status{font-size:11px;border:1px solid #343434;color:#aaa;border-radius:20px;padding:8px 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#111;border:1px solid #252525;border-radius:11px;padding:22px}
+.card .name{color:#888;font-size:13px}
+.card .number{font-size:29px;font-weight:bold;margin:17px 0 8px}
+.card .note{font-size:11px;color:#666}
+.columns{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:18px}
+.panel{background:#111;border:1px solid #252525;border-radius:11px;padding:22px;min-height:190px}
+.panel h3{font-size:15px;margin-bottom:18px}
+.empty{color:#777;font-size:13px;line-height:1.8}
+.action{display:inline-block;margin-top:17px;background:#eee;color:#111;border:0;border-radius:6px;padding:11px 15px;font-weight:bold;font-size:12px;cursor:pointer}
+.section{display:none}
+.section.active{display:block}
+.notice{border:1px solid #333;background:#151515;color:#aaa;padding:14px;border-radius:8px;font-size:12px;line-height:1.7;margin-top:18px}
+.mobile{display:none}
+@media(max-width:850px){
+.sidebar{width:210px}
+.main{margin-left:210px;width:calc(100% - 210px);padding:24px 18px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.columns{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid #222;padding:15px}
+.app{display:block}
+.logo{padding:5px 8px 15px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.label,.bottom{display:none}
+.nav{font-size:11px;justify-content:center;padding:11px 5px;gap:5px}
+.main{margin:0;width:100%;padding:20px 15px}
+.top{padding-bottom:15px}
+h1{font-size:23px}
+.stats{gap:9px}
+.card{padding:15px}
+.card .number{font-size:24px}
+}
+
+/* NAVIDAD DEFENDLY */
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:5;
+ opacity:.16;
+ background-image:
+ radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),
+ radial-gradient(2px 2px at 100px 80px,#fff 99%,transparent),
+ radial-gradient(1px 1px at 180px 140px,#fff 99%,transparent);
+ background-size:220px 180px;
+ animation:snow 12s linear infinite;
+}
+@keyframes snow{to{background-position:0 180px}}
+.logo span{color:#b8b8b8}
+.community{
+ display:flex;gap:10px;flex-wrap:wrap;
+ padding:16px;margin-top:20px;
+ background:linear-gradient(110deg,#151515,#101410);
+ border:1px solid #30352f;border-radius:10px;
+}
+.community a{
+ text-decoration:none;color:#eee;
+ background:#202720;border:1px solid #39463a;
+ border-radius:7px;padding:11px 14px;
+ font-size:12px;font-weight:bold;
+}
+.community a:hover{background:#304332}
+.christmas{
+ color:#c5d6c5;font-size:11px;
+ letter-spacing:2px;margin-top:7px;
+}
+.script-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;margin-top:18px;
+}
+.script-card{
+ background:#111;border:1px solid #30352f;
+ border-radius:11px;padding:20px;
+}
+.script-card h3{font-size:15px;margin-bottom:10px}
+.script-card p{font-size:12px;color:#888;line-height:1.7}
+.script-tag{
+ display:inline-block;color:#c5d6c5;
+ border:1px solid #39463a;border-radius:20px;
+ padding:5px 9px;font-size:10px;margin-bottom:12px;
+}
+@media(max-width:600px){.script-grid{grid-template-columns:1fr}}
+
+/* DEFENDLY PREMIUM CHRISTMAS THEME */
+:root{
+ --green:#35c98b;
+ --ice:#a8e5f5;
+ --silver:#dce5e9;
+ --red:#bd454d;
+}
+body{
+ background:
+ radial-gradient(ellipse at 80% 0%,rgba(25,90,65,.13),transparent 38%),
+ #080b0a;
+}
+.sidebar{
+ background:rgba(10,16,14,.97);
+ border-right:1px solid #263a32;
+}
+.brand-logo{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:5px 8px 30px;
+}
+.brand-name{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:3px;
+ color:#f2f7f4;
+}
+.brand-name>span{color:var(--green)}
+.brand-name small{
+ display:block;
+ font-size:8px;
+ letter-spacing:3px;
+ color:#82968b;
+ margin-top:4px;
+}
+.nav:hover,.nav.active{
+ background:linear-gradient(100deg,#18382b,#14231d);
+ border-color:#315b46;
+ color:#eafff3;
+}
+.top{border-color:#263a32}
+.profile{border-color:#31513f;color:#b8d8c7}
+.card,.panel,.script-card{
+ background:linear-gradient(145deg,#131a17,#0e1311);
+ border-color:#293a31;
+ transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.card:hover,.panel:hover,.script-card:hover{
+ border-color:#397a59;
+ box-shadow:0 8px 30px #0005;
+}
+.action{
+ background:var(--green);
+ color:#06150d;
+}
+.action:hover{background:#74e7ae}
+.status,.script-tag{
+ color:#91e8b9;
+ border-color:#38684d;
+ background:#14271d;
+}
+.community{
+ background:linear-gradient(110deg,#14251d,#111a17 60%,#18222b);
+ border-color:#355442;
+ box-shadow:0 8px 30px #0004;
+}
+.community a{
+ background:#173b2a;
+ border-color:#397452;
+ color:#e5fff0;
+ transition:.2s;
+}
+.community a:hover{
+ background:#236343;
+ transform:translateY(-2px);
+}
+.christmas{color:var(--ice)}
+/* SNOWFALL */
+body::before{
+ opacity:0;
+}
+.snow-layer{
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:20;
+}
+.snowflake{
+ position:absolute;
+ top:-35px;
+ color:#e7f7ff;
+ text-shadow:0 0 8px #b8eaff;
+ opacity:.8;
+ animation:snowfall linear infinite;
+}
+@keyframes snowfall{
+ 0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}
+ 10%{opacity:.85}
+ 90%{opacity:.75}
+ 100%{transform:translate3d(45px,110vh,0) rotate(360deg);opacity:0}
+}
+.snowflake:nth-child(1){left:5%;font-size:13px;animation-duration:12s}
+.snowflake:nth-child(2){left:14%;font-size:20px;animation-duration:17s;animation-delay:2s}
+.snowflake:nth-child(3){left:24%;font-size:11px;animation-duration:14s;animation-delay:5s}
+.snowflake:nth-child(4){left:35%;font-size:17px;animation-duration:19s;animation-delay:1s}
+.snowflake:nth-child(5){left:46%;font-size:13px;animation-duration:13s;animation-delay:7s}
+.snowflake:nth-child(6){left:57%;font-size:21px;animation-duration:18s;animation-delay:3s}
+.snowflake:nth-child(7){left:68%;font-size:12px;animation-duration:15s;animation-delay:6s}
+.snowflake:nth-child(8){left:79%;font-size:18px;animation-duration:20s;animation-delay:2s}
+.snowflake:nth-child(9){left:89%;font-size:14px;animation-duration:14s;animation-delay:8s}
+.snowflake:nth-child(10){left:97%;font-size:20px;animation-duration:17s;animation-delay:4s}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo brand-logo">
+<svg viewBox="0 0 48 48" width="38" height="38" fill="none" aria-label="DEFENDLY">
+<path d="M24 3L42 10V22C42 33 34 41 24 45C14 41 6 33 6 22V10L24 3Z" stroke="#55D6A0" stroke-width="2.5"/>
+<path d="M16 24L21 29L32 18" stroke="#E8F8F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<span class="brand-name">DEFEND<span>LY</span><small>SECURITY SYSTEM</small></span>
+</div>
+<div class="label">PRINCIPAL</div>
+<nav class="menu">
+<a class="nav active" data-page="dashboard">▦ Dashboard</a>
+<a class="nav" data-page="scripts">⌘ Scripts</a>
+<a class="nav" data-page="keys">⚿ Keys</a>
+<a class="nav" data-page="whitelist">✓ Whitelist</a>
+<a class="nav" data-page="blacklist">⊘ Blacklist</a>
+<a class="nav" data-page="users">♙ Usuarios</a>
+</nav>
+<div class="bottom">
+<a class="nav" data-page="account">⚙ Mi cuenta</a>
+</div>
+</aside>
+
+<main class="main">
+<header class="top">
+<div><small>DEFENDLY / PANEL</small></div>
+<div class="profile">● Cuenta no conectada</div>
+</header>
+
+<div class="community">
+  <div style="width:100%">
+    <strong>Comunidad DEFENDLY</strong>
+    <p class="christmas">✦ TEMPORADA NAVIDEÑA 2026 ✦</p>
+  </div>
+  <a href="https://discord.com/oauth2/authorize?client_id=1575027757992251453&permissions=1099511720976&scope=bot%20applications.commands" target="_blank" rel="noopener">＋ INVITAR BOT</a>
+  <a href="https://discord.gg/8fs7CyUfz" target="_blank" rel="noopener">◉ SERVIDOR DE DISCORD</a>
+</div>
+
+<div class="content">
+<section class="section active" id="dashboard">
+<div class="heading">
+<div><h1>Dashboard</h1><p class="muted">Resumen general de tu panel DEFENDLY.</p></div>
+<span class="status">SISTEMA EN PREPARACIÓN</span>
+</div>
+<div class="stats">
+<div class="card"><div class="name">Scripts</div><div class="number">--</div><div class="note">Datos pendientes</div></div>
+<div class="card"><div class="name">Keys generadas</div><div class="number">--</div><div class="note">Datos pendientes</div></div>
+<div class="card"><div class="name">Whitelist</div><div class="number">--</div><div class="note">Datos pendientes</div></div>
+<div class="card"><div class="name">Blacklist</div><div class="number">--</div><div class="note">Datos pendientes</div></div>
+</div>
+<div class="columns">
+<div class="panel"><h3>Actividad reciente</h3><p class="empty">Todavía no hay actividad para mostrar. Cuando conectemos la base de datos aparecerán aquí los movimientos de tu cuenta.</p></div>
+<div class="panel"><h3>Estado del sistema</h3><p class="empty">Interfaz: preparada<br>Autenticación: pendiente<br>Base de datos: pendiente de conexión</p></div>
+</div>
+<div class="notice">Esta es una vista preliminar. Las estadísticas y acciones se conectarán al backend cuando terminemos la autenticación y la base de datos.</div>
+</section>
+
+<section class="section" id="scripts">
+<div class="heading">
+  <div><h1>Scripts</h1><p class="muted">Biblioteca privada de DEFENDLY.</p></div>
+  <span class="status">ACCESO PROTEGIDO</span>
+</div>
+<div class="panel">
+  <h3>Biblioteca de scripts</h3>
+  <p class="empty">Aquí administrarás los scripts, sus versiones y los permisos de acceso. El código fuente no se mostrará en esta interfaz.</p>
+</div>
+<div class="script-grid">
+  <div class="script-card">
+    <span class="script-tag">SCRIPT · PRIVADO</span>
+    <h3>Mi primer script</h3>
+    <p>Versión: pendiente<br>Estado: sin publicar<br>Acceso: mediante licencia</p>
+  </div>
+  <div class="script-card">
+    <span class="script-tag">SCRIPT · PRIVADO</span>
+    <h3>Nuevo script</h3>
+    <p>Versión: pendiente<br>Estado: sin publicar<br>Acceso: mediante licencia</p>
+  </div>
+</div>
+<div class="panel" style="margin-top:16px">
+  <h3>Entrega protegida</h3>
+  <p class="empty">Cada usuario tendrá una SCRIPT_KEY asociada a su licencia. El cargador se generará cuando conectemos el backend y el sistema de validación. No se mostrará el código fuente en el panel.</p>
+</div>
+</section>
+<section class="section" id="keys"><div class="heading"><div><h1>Keys</h1><p class="muted">Gestiona las licencias de DEFENDLY.</p></div></div><div class="panel"><h3>Gestión de Keys</h3><p class="empty">Aquí podrás generar, consultar y revocar licencias.</p></div></section>
+<section class="section" id="whitelist"><div class="heading"><div><h1>Whitelist</h1><p class="muted">Usuarios autorizados.</p></div></div><div class="panel"><h3>Usuarios permitidos</h3><p class="empty">Aquí aparecerán las cuentas autorizadas para utilizar tus scripts.</p></div></section>
+<section class="section" id="blacklist"><div class="heading"><div><h1>Blacklist</h1><p class="muted">Usuarios bloqueados.</p></div></div><div class="panel"><h3>Usuarios bloqueados</h3><p class="empty">Aquí podrás consultar y administrar los bloqueos.</p></div></section>
+<section class="section" id="users"><div class="heading"><div><h1>Usuarios</h1><p class="muted">Administración de usuarios.</p></div></div><div class="panel"><h3>Usuarios del panel</h3><p class="empty">Aquí aparecerán los usuarios que tengan acceso al panel.</p></div></section>
+<section class="section" id="account"><div class="heading"><div><h1>Mi cuenta</h1><p class="muted">Tu perfil y configuración.</p></div></div><div class="panel"><h3>Cuenta de Discord</h3><p class="empty">El inicio de sesión con Discord se implementará en la siguiente etapa.</p></div></section>
+</div>
+</main>
+</div>
+<script>
+document.querySelectorAll(".nav[data-page]").forEach(link=>{
+link.addEventListener("click",()=>{
+document.querySelectorAll(".nav").forEach(item=>item.classList.remove("active"));
+document.querySelectorAll(".section").forEach(item=>item.classList.remove("active"));
+link.classList.add("active");
+document.getElementById(link.dataset.page).classList.add("active");
+});
+});
+</script>
+<div class="snow-layer" aria-hidden="true">
+<span class="snowflake">❄</span><span class="snowflake">❅</span>
+<span class="snowflake">❄</span><span class="snowflake">❆</span>
+<span class="snowflake">❅</span><span class="snowflake">❄</span>
+<span class="snowflake">❆</span><span class="snowflake">❄</span>
+<span class="snowflake">❅</span><span class="snowflake">❄</span>
+</div>
+</body>
+</html>
