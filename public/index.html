@@ -3,49 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>DEFENDLY | Discord Security Bot</title>
+<meta name="theme-color" content="#080d0b">
+<title>DEFENDLY | Discord Security</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#080808;color:white;font-family:Arial,sans-serif}
-nav{height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 8%;border-bottom:1px solid #222}
-.logo{font-size:25px;font-weight:900;letter-spacing:3px}
-.logo span{color:#888}
-nav a{color:#aaa;text-decoration:none}
-.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
-.tag{color:#aaa;border:1px solid #333;border-radius:30px;padding:9px 18px;font-size:12px;letter-spacing:2px}
-h1{font-size:clamp(48px,10vw,90px);margin:25px 0;font-weight:900;letter-spacing:5px}
-h1 span{color:#777}
-.hero p{color:#999;max-width:550px;line-height:1.8}
-.buttons{display:flex;gap:15px;margin-top:30px;flex-wrap:wrap;justify-content:center}
-.btn{padding:15px 25px;border-radius:7px;text-decoration:none;font-weight:bold}
-.primary{background:white;color:black}
-.secondary{border:1px solid #444;color:white}
+:root{--green:#55d6a0;--white:#e8f8f1;--red:#d94b55;--gold:#d9b66d}
+body{background:#080d0b;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 8%;border-bottom:1px solid #20352b;background:#090f0c}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:white}
+.brand svg{width:42px;height:42px}
+.brand-name{font-size:23px;font-weight:900;letter-spacing:3px}
+.brand-name span{color:var(--green)}
+nav .links{display:flex;align-items:center;gap:25px}
+nav a.link{color:#aaa;text-decoration:none;font-size:14px}
+nav a.link:hover{color:var(--green)}
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:65px 22px;position:relative}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;background:#1c7048;filter:blur(130px);opacity:.16;z-index:0}
+.hero>*{position:relative;z-index:1}
+.emblem{width:100px;height:100px;margin-bottom:22px;filter:drop-shadow(0 0 20px #55d6a044)}
+.tag{color:var(--green);border:1px solid #285d45;background:#102219;border-radius:30px;padding:10px 18px;font-size:11px;letter-spacing:2px}
+h1{font-size:clamp(43px,9vw,86px);margin:25px 0 18px;font-weight:900;letter-spacing:3px}
+h1 span{color:var(--green)}
+.hero p{color:#a4b0a9;max-width:570px;line-height:1.8;font-size:16px}
+.buttons{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;justify-content:center}
+.btn{padding:15px 24px;border-radius:7px;text-decoration:none;font-weight:bold;font-size:13px;letter-spacing:.5px;transition:.2s}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:var(--green);color:#07110b;box-shadow:0 5px 25px #55d6a022}
+.secondary{border:1px solid #496052;color:white;background:#101914}
+.season{margin-top:27px;color:#c8b17c;font-size:12px;letter-spacing:2px}
 section{padding:75px 8%;text-align:center}
-section h2{font-size:32px;margin-bottom:15px}
-.subtitle{color:#888;margin-bottom:40px}
+section h2{font-size:32px;margin-bottom:13px}
+.subtitle{color:#89968e;margin-bottom:40px}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;text-align:left}
-.feature{background:#111;border:1px solid #252525;padding:25px;border-radius:12px}
+.feature{background:linear-gradient(145deg,#111b15,#0d130f);border:1px solid #26372c;padding:25px;border-radius:12px;transition:.2s}
+.feature:hover{border-color:#438b65;transform:translateY(-4px)}
 .feature h3{margin:15px 0 10px}
-.feature p{color:#888;line-height:1.6;font-size:14px}
+.feature p{color:#89968e;line-height:1.6;font-size:14px}
 .symbol{font-size:28px}
-footer{border-top:1px solid #222;padding:30px;text-align:center;color:#666;font-size:13px}
+footer{border-top:1px solid #20352b;padding:30px;text-align:center;color:#718078;font-size:13px}
+footer span{color:var(--green)}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.flake{position:absolute;top:-25px;color:#e6fff4;text-shadow:0 0 8px #b8eaff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(45px,110vh,0) rotate(360deg)}}
+.flake:nth-child(1){left:5%;font-size:13px;animation-duration:12s}
+.flake:nth-child(2){left:15%;font-size:18px;animation-duration:16s;animation-delay:2s}
+.flake:nth-child(3){left:27%;font-size:11px;animation-duration:14s;animation-delay:5s}
+.flake:nth-child(4){left:39%;font-size:16px;animation-duration:18s;animation-delay:1s}
+.flake:nth-child(5){left:51%;font-size:12px;animation-duration:13s;animation-delay:4s}
+.flake:nth-child(6){left:64%;font-size:19px;animation-duration:17s;animation-delay:3s}
+.flake:nth-child(7){left:76%;font-size:12px;animation-duration:15s;animation-delay:6s}
+.flake:nth-child(8){left:88%;font-size:17px;animation-duration:19s;animation-delay:2s}
+@media(max-width:600px){nav{padding:0 5%}.brand-name{font-size:19px}.brand svg{width:36px}.links{gap:12px!important}nav a.link{font-size:12px}.hero{min-height:75vh}section{padding:60px 6%}}
 </style>
 </head>
 <body>
+
 <nav>
-<div class="logo">DEFEND<span>LY</span></div>
-<a href="#funciones">Funciones</a>
-</nav>
-<header class="hero">
-<div class="tag">DISCORD SECURITY BOT</div>
-<h1>PROTECT YOUR <span>SERVER.</span></h1>
-<p>Seguridad, moderación y protección para tu comunidad de Discord. Mantén tu servidor protegido con DEFENDLY.</p>
-<div class="buttons">
-<a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1575027757992251453&permissions=1099511720976&scope=bot%20applications.commands" id="invite">INVITAR BOT</a>
-<a class="btn secondary" href="https://discord.gg/8fs7CyUfz" id="support">SERVIDOR DE SOPORTE</a>
+<a class="brand" href="#">
+<svg viewBox="0 0 48 48" fill="none" aria-label="Escudo DEFENDLY">
+<path d="M24 3L42 10V22C42 33 34 41 24 45C14 41 6 33 6 22V10L24 3Z" stroke="#55D6A0" stroke-width="2.5"/>
+<path d="M16 24L21 29L32 18" stroke="#E8F8F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<span class="brand-name">DEFEND<span>LY</span></span>
+</a>
+<div class="links">
+<a class="link" href="#funciones">Funciones</a>
+<a class="link" href="dashboard.html">Panel</a>
 </div>
+</nav>
+
+<header class="hero">
+<div class="glow"></div>
+<svg class="emblem" viewBox="0 0 100 100" fill="none" aria-label="Escudo DEFENDLY">
+<path d="M50 5L89 20V46C89 69 72 87 50 96C28 87 11 69 11 46V20L50 5Z" stroke="#55D6A0" stroke-width="4"/>
+<path d="M32 50L44 62L69 37" stroke="#E8F8F1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="tag">🛡 DISCORD SECURITY BOT</div>
+<h1>PROTECT YOUR <span>SERVER.</span></h1>
+<p>Seguridad, moderación y protección para tu comunidad de Discord. Mantén tu servidor protegido con las herramientas de DEFENDLY.</p>
+<div class="buttons">
+<a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1575027757992251453&permissions=1099511720976&scope=bot%20applications.commands">INVITAR BOT</a>
+<a class="btn secondary" href="https://discord.gg/8fs7CyUfz">SERVIDOR DE SOPORTE</a>
+</div>
+<div class="season">✦ TEMPORADA NAVIDEÑA · DEFENDLY ✦</div>
 </header>
+
 <section id="funciones">
 <h2>Funciones de DEFENDLY</h2>
 <p class="subtitle">Herramientas para mantener tu comunidad protegida.</p>
@@ -56,6 +98,14 @@ footer{border-top:1px solid #222;padding:30px;text-align:center;color:#666;font-
 <div class="feature"><div class="symbol">🔒</div><h3>Moderación</h3><p>Funciones para administrar tu servidor.</p></div>
 </div>
 </section>
-<footer>© 2026 DEFENDLY. Todos los derechos reservados.</footer>
+
+<footer>© 2026 <span>DEFENDLY</span>. Todos los derechos reservados.</footer>
+
+<div class="snow" aria-hidden="true">
+<span class="flake">❄</span><span class="flake">❅</span>
+<span class="flake">❄</span><span class="flake">❅</span>
+<span class="flake">❄</span><span class="flake">❅</span>
+<span class="flake">❄</span><span class="flake">❅</span>
+</div>
 </body>
 </html>
