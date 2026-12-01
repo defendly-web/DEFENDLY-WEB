@@ -227,7 +227,31 @@ body::before{
 .snowflake:nth-child(9){left:89%;font-size:14px;animation-duration:14s;animation-delay:8s}
 .snowflake:nth-child(10){left:97%;font-size:20px;animation-duration:17s;animation-delay:4s}
 
+
+/* ADMINISTRADOR DE SCRIPTS */
+#scripts .script-form{display:grid;gap:12px;margin-top:18px}
+#scripts input,#scripts textarea{
+ width:100%;background:#090f0c;color:#eee;border:1px solid #31513f;
+ border-radius:7px;padding:12px;font:inherit;font-size:13px
+}
+#scripts textarea{min-height:150px;resize:vertical}
+#scripts .script-actions{display:flex;gap:9px;flex-wrap:wrap}
+#scripts .secondary-action{
+ background:#202a24;color:#dcefe4;border:1px solid #385543;
+ border-radius:6px;padding:11px 15px;font-size:12px;cursor:pointer
+}
+#scripts .script-list{display:grid;gap:12px;margin-top:18px}
+#scripts .saved-script{
+ background:#101813;border:1px solid #31513f;border-radius:9px;padding:17px
+}
+#scripts .saved-script h3{margin-bottom:8px;overflow-wrap:anywhere}
+#scripts .saved-script p{color:#91a397;font-size:12px;overflow-wrap:anywhere}
+#scripts .saved-script .script-actions{margin-top:13px}
+#scripts .message{font-size:13px;color:#a8e5f5;margin-top:12px;line-height:1.6}
+#scripts .danger-action{background:#3a191b;color:#ffdede;border:1px solid #71363a}
+
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="app">
@@ -256,7 +280,7 @@ body::before{
 <main class="main">
 <header class="top">
 <div><small>DEFENDLY / PANEL</small></div>
-<div class="profile">● Cuenta no conectada</div>
+<div class="profile" id="account-profile">Conectando cuenta...</div>
 </header>
 
 <div class="community">
@@ -287,49 +311,315 @@ body::before{
 <div class="notice">Esta es una vista preliminar. Las estadísticas y acciones se conectarán al backend cuando terminemos la autenticación y la base de datos.</div>
 </section>
 
+
 <section class="section" id="scripts">
-<div class="heading">
-  <div><h1>Scripts</h1><p class="muted">Biblioteca privada de DEFENDLY.</p></div>
+ <div class="heading">
+  <div><h1>Scripts</h1><p class="muted">Tu biblioteca privada de DEFENDLY.</p></div>
   <span class="status">ACCESO PROTEGIDO</span>
-</div>
-<div class="panel">
-  <h3>Biblioteca de scripts</h3>
-  <p class="empty">Aquí administrarás los scripts, sus versiones y los permisos de acceso. El código fuente no se mostrará en esta interfaz.</p>
-</div>
-<div class="script-grid">
-  <div class="script-card">
-    <span class="script-tag">SCRIPT · PRIVADO</span>
-    <h3>Mi primer script</h3>
-    <p>Versión: pendiente<br>Estado: sin publicar<br>Acceso: mediante licencia</p>
-  </div>
-  <div class="script-card">
-    <span class="script-tag">SCRIPT · PRIVADO</span>
-    <h3>Nuevo script</h3>
-    <p>Versión: pendiente<br>Estado: sin publicar<br>Acceso: mediante licencia</p>
-  </div>
-</div>
-<div class="panel" style="margin-top:16px">
-  <h3>Entrega protegida</h3>
-  <p class="empty">Cada usuario tendrá una SCRIPT_KEY asociada a su licencia. El cargador se generará cuando conectemos el backend y el sistema de validación. No se mostrará el código fuente en el panel.</p>
-</div>
+ </div>
+
+ <div class="panel">
+  <h3 id="script-form-title">Crear un script</h3>
+  <p class="empty">Guarda y administra tus scripts privados. El código se almacena como texto y no se ejecuta desde esta página.</p>
+
+  <form class="script-form" id="script-form">
+   <input id="script-name" maxlength="80" placeholder="Nombre del script" required>
+   <input id="script-description" maxlength="300" placeholder="Descripción (opcional)">
+   <textarea id="script-code" maxlength="100000" placeholder="Pega aquí el código de tu script..." required></textarea>
+   <div class="script-actions">
+    <button class="action" id="script-save" type="submit">＋ Guardar script</button>
+    <button class="secondary-action" id="script-cancel" type="button" hidden>Cancelar edición</button>
+   </div>
+  </form>
+  <p class="message" id="script-message" aria-live="polite">Comprobando conexión...</p>
+ </div>
+
+ <div class="panel" style="margin-top:18px">
+  <h3>Mis scripts</h3>
+  <p class="empty" id="script-count">Cargando biblioteca...</p>
+  <div class="script-list" id="script-list"></div>
+ </div>
 </section>
+
 <section class="section" id="keys"><div class="heading"><div><h1>Keys</h1><p class="muted">Gestiona las licencias de DEFENDLY.</p></div></div><div class="panel"><h3>Gestión de Keys</h3><p class="empty">Aquí podrás generar, consultar y revocar licencias.</p></div></section>
 <section class="section" id="whitelist"><div class="heading"><div><h1>Whitelist</h1><p class="muted">Usuarios autorizados.</p></div></div><div class="panel"><h3>Usuarios permitidos</h3><p class="empty">Aquí aparecerán las cuentas autorizadas para utilizar tus scripts.</p></div></section>
 <section class="section" id="blacklist"><div class="heading"><div><h1>Blacklist</h1><p class="muted">Usuarios bloqueados.</p></div></div><div class="panel"><h3>Usuarios bloqueados</h3><p class="empty">Aquí podrás consultar y administrar los bloqueos.</p></div></section>
 <section class="section" id="users"><div class="heading"><div><h1>Usuarios</h1><p class="muted">Administración de usuarios.</p></div></div><div class="panel"><h3>Usuarios del panel</h3><p class="empty">Aquí aparecerán los usuarios que tengan acceso al panel.</p></div></section>
-<section class="section" id="account"><div class="heading"><div><h1>Mi cuenta</h1><p class="muted">Tu perfil y configuración.</p></div></div><div class="panel"><h3>Cuenta de Discord</h3><p class="empty">El inicio de sesión con Discord se implementará en la siguiente etapa.</p></div></section>
+<section class="section" id="account"><div class="heading"><div><h1>Mi cuenta</h1><p class="muted">Tu perfil y configuración.</p></div></div><div class="panel"><h3>Cuenta de Discord</h3><p class="empty">Tu sesión y tus scripts están protegidos mediante la autenticación de Discord y las políticas de Supabase.</p></div></section>
 </div>
 </main>
 </div>
 <script>
-document.querySelectorAll(".nav[data-page]").forEach(link=>{
-link.addEventListener("click",()=>{
-document.querySelectorAll(".nav").forEach(item=>item.classList.remove("active"));
-document.querySelectorAll(".section").forEach(item=>item.classList.remove("active"));
-link.classList.add("active");
-document.getElementById(link.dataset.page).classList.add("active");
+
+const SUPABASE_URL = "https://clzrlamdgghfyvnxudfh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_i5bVrwCqt3_DepMou7Qrug_D_ujvH_f";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const profileElement = document.getElementById("account-profile");
+const scriptForm = document.getElementById("script-form");
+const scriptName = document.getElementById("script-name");
+const scriptDescription = document.getElementById("script-description");
+const scriptCode = document.getElementById("script-code");
+const scriptMessage = document.getElementById("script-message");
+const scriptList = document.getElementById("script-list");
+const scriptCount = document.getElementById("script-count");
+const saveButton = document.getElementById("script-save");
+const cancelButton = document.getElementById("script-cancel");
+
+let currentUser = null;
+let editingId = null;
+
+document.querySelectorAll(".nav[data-page]").forEach(link => {
+ link.addEventListener("click", () => {
+  document.querySelectorAll(".nav").forEach(item => item.classList.remove("active"));
+  document.querySelectorAll(".section").forEach(item => item.classList.remove("active"));
+  link.classList.add("active");
+  document.getElementById(link.dataset.page).classList.add("active");
+ });
 });
+
+function showMessage(message) {
+ scriptMessage.textContent = message;
+}
+
+function resetForm() {
+ editingId = null;
+ scriptForm.reset();
+ document.getElementById("script-form-title").textContent = "Crear un script";
+ saveButton.textContent = "＋ Guardar script";
+ cancelButton.hidden = true;
+}
+
+cancelButton.addEventListener("click", resetForm);
+
+function updateProfile(user) {
+ const metadata = user.user_metadata || {};
+ const name = metadata.full_name || metadata.name || metadata.user_name || "Usuario de Discord";
+ const avatar = metadata.avatar_url || metadata.picture || "";
+
+ profileElement.replaceChildren();
+
+ if (avatar) {
+  const img = document.createElement("img");
+  img.src = avatar;
+  img.alt = "Avatar";
+  img.width = 30;
+  img.height = 30;
+  img.style.cssText = "width:30px;height:30px;border-radius:50%;vertical-align:middle;margin-right:8px";
+  profileElement.appendChild(img);
+ }
+
+ const label = document.createElement("span");
+ label.textContent = name;
+ profileElement.appendChild(label);
+
+ const logout = document.createElement("button");
+ logout.textContent = "Salir";
+ logout.style.cssText = "margin-left:10px;background:#263c30;color:#eafff3;border:1px solid #42634d;border-radius:5px;padding:7px 10px;cursor:pointer";
+ logout.addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) alert("No se pudo cerrar sesión: " + error.message);
+  else window.location.href = "./index.html";
+ });
+ profileElement.appendChild(logout);
+}
+
+function createScriptCard(item) {
+ const card = document.createElement("article");
+ card.className = "saved-script";
+
+ const title = document.createElement("h3");
+ title.textContent = item.name;
+
+ const description = document.createElement("p");
+ description.textContent = item.description || "Sin descripción";
+
+ const date = document.createElement("p");
+ date.style.marginTop = "7px";
+ date.textContent = "Creado: " + new Date(item.created_at).toLocaleDateString("es-CO");
+
+ const actions = document.createElement("div");
+ actions.className = "script-actions";
+
+ const edit = document.createElement("button");
+ edit.className = "secondary-action";
+ edit.type = "button";
+ edit.textContent = "Editar";
+ edit.addEventListener("click", async () => {
+  const { data, error } = await supabaseClient
+   .from("user_scripts")
+   .select("*")
+   .eq("id", item.id)
+   .eq("owner_id", currentUser.id)
+   .single();
+
+  if (error) {
+   showMessage("No se pudo abrir el script: " + error.message);
+   return;
+  }
+
+  editingId = data.id;
+  scriptName.value = data.name;
+  scriptDescription.value = data.description || "";
+  scriptCode.value = data.code;
+  document.getElementById("script-form-title").textContent = "Editar script";
+  saveButton.textContent = "Guardar cambios";
+  cancelButton.hidden = false;
+  document.getElementById("scripts").scrollIntoView({ behavior: "smooth" });
+ });
+
+ const remove = document.createElement("button");
+ remove.className = "secondary-action danger-action";
+ remove.type = "button";
+ remove.textContent = "Eliminar";
+ remove.addEventListener("click", async () => {
+  if (!confirm("¿Seguro que quieres eliminar este script?")) return;
+
+  const { error } = await supabaseClient
+   .from("user_scripts")
+   .delete()
+   .eq("id", item.id)
+   .eq("owner_id", currentUser.id);
+
+  if (error) {
+   showMessage("No se pudo eliminar: " + error.message);
+   return;
+  }
+
+  showMessage("Script eliminado correctamente.");
+  await loadScripts();
+ });
+
+ actions.append(edit, remove);
+ card.append(title, description, date, actions);
+ return card;
+}
+
+async function loadScripts() {
+ scriptList.replaceChildren();
+ scriptCount.textContent = "Cargando biblioteca...";
+
+ const { data, error } = await supabaseClient
+  .from("user_scripts")
+  .select("id,name,description,created_at")
+  .order("created_at", { ascending: false });
+
+ if (error) {
+  scriptCount.textContent = "No se pudieron cargar los scripts.";
+  showMessage("Error de Supabase: " + error.message);
+  return;
+ }
+
+ const scripts = data || [];
+ scriptCount.textContent = scripts.length + (scripts.length === 1 ? " script guardado." : " scripts guardados.");
+
+ const stat = document.querySelector(".stats .card .number");
+ if (stat) stat.textContent = scripts.length;
+
+ if (!scripts.length) {
+  const empty = document.createElement("p");
+  empty.className = "empty";
+  empty.textContent = "Todavía no tienes scripts. Puedes crear el primero usando el formulario.";
+  scriptList.appendChild(empty);
+ } else {
+  scripts.forEach(item => scriptList.appendChild(createScriptCard(item)));
+ }
+
+ showMessage("Biblioteca conectada correctamente.");
+}
+
+scriptForm.addEventListener("submit", async event => {
+ event.preventDefault();
+
+ if (!currentUser) {
+  showMessage("Inicia sesión con Discord para guardar scripts.");
+  return;
+ }
+
+ const name = scriptName.value.trim();
+ const description = scriptDescription.value.trim();
+ const code = scriptCode.value;
+
+ if (!name || !code.trim()) {
+  showMessage("Escribe un nombre y el código del script.");
+  return;
+ }
+
+ saveButton.disabled = true;
+ saveButton.textContent = "Guardando...";
+
+ let result;
+
+ if (editingId) {
+  result = await supabaseClient
+   .from("user_scripts")
+   .update({
+    name,
+    description,
+    code,
+    updated_at: new Date().toISOString()
+   })
+   .eq("id", editingId)
+   .eq("owner_id", currentUser.id);
+ } else {
+  result = await supabaseClient
+   .from("user_scripts")
+   .insert({
+    owner_id: currentUser.id,
+    name,
+    description,
+    code
+   });
+ }
+
+ saveButton.disabled = false;
+ saveButton.textContent = editingId ? "Guardar cambios" : "＋ Guardar script";
+
+ if (result.error) {
+  showMessage("Error al guardar: " + result.error.message);
+  return;
+ }
+
+ resetForm();
+ showMessage("Script guardado correctamente.");
+ await loadScripts();
 });
+
+async function startDashboard() {
+ const { data, error } = await supabaseClient.auth.getSession();
+
+ if (error || !data.session) {
+  profileElement.textContent = "Sesión no iniciada · ";
+  const login = document.createElement("a");
+  login.href = "./index.html#acceso";
+  login.textContent = "Iniciar sesión";
+  login.style.color = "#91e8b9";
+  profileElement.appendChild(login);
+  showMessage("Primero inicia sesión con Discord desde la página principal.");
+  scriptCount.textContent = "Inicia sesión para consultar tus scripts.";
+  saveButton.disabled = true;
+  return;
+ }
+
+ currentUser = data.session.user;
+ updateProfile(currentUser);
+ await loadScripts();
+}
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+ if (session && !currentUser) {
+  currentUser = session.user;
+  updateProfile(currentUser);
+  loadScripts();
+ }
+ if (!session) {
+  currentUser = null;
+  window.location.href = "./index.html";
+ }
+});
+
+startDashboard();
+
 </script>
 <div class="snow-layer" aria-hidden="true">
 <span class="snowflake">❄</span><span class="snowflake">❅</span>
