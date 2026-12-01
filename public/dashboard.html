@@ -265,8 +265,8 @@ body::before{
 </div>
 <div class="label">PRINCIPAL</div>
 <nav class="menu">
-<a class="nav active" data-page="dashboard">▦ Dashboard</a>
-<a class="nav" data-page="scripts">⌘ Scripts</a>
+<a class="nav" data-page="dashboard">▦ Dashboard</a>
+<a class="nav active" data-page="scripts">⌘ Scripts</a>
 <a class="nav" data-page="keys">⚿ Keys</a>
 <a class="nav" data-page="whitelist">✓ Whitelist</a>
 <a class="nav" data-page="blacklist">⊘ Blacklist</a>
@@ -293,7 +293,7 @@ body::before{
 </div>
 
 <div class="content">
-<section class="section active" id="dashboard">
+<section class="section" id="dashboard">
 <div class="heading">
 <div><h1>Dashboard</h1><p class="muted">Resumen general de tu panel DEFENDLY.</p></div>
 <span class="status">SISTEMA EN PREPARACIÓN</span>
@@ -312,7 +312,7 @@ body::before{
 </section>
 
 
-<section class="section" id="scripts">
+<section class="section active" id="scripts">
  <div class="heading">
   <div><h1>Scripts</h1><p class="muted">Tu biblioteca privada de DEFENDLY.</p></div>
   <span class="status">ACCESO PROTEGIDO</span>
@@ -325,7 +325,11 @@ body::before{
   <form class="script-form" id="script-form">
    <input id="script-name" maxlength="80" placeholder="Nombre del script" required>
    <input id="script-description" maxlength="300" placeholder="Descripción (opcional)">
-   <textarea id="script-code" maxlength="100000" placeholder="Pega aquí el código de tu script..." required></textarea>
+   
+   <label for="script-folder" style="color:#b8d8c7;font-size:13px">Selecciona la carpeta del script</label>
+   <input id="script-folder" type="file" webkitdirectory directory multiple required>
+   <div id="folder-preview" class="message">Todavía no has seleccionado una carpeta.</div>
+
    <div class="script-actions">
     <button class="action" id="script-save" type="submit">＋ Guardar script</button>
     <button class="secondary-action" id="script-cancel" type="button" hidden>Cancelar edición</button>
@@ -359,7 +363,10 @@ const profileElement = document.getElementById("account-profile");
 const scriptForm = document.getElementById("script-form");
 const scriptName = document.getElementById("script-name");
 const scriptDescription = document.getElementById("script-description");
-const scriptCode = document.getElementById("script-code");
+
+const folderInput = document.getElementById("script-folder");
+const folderPreview = document.getElementById("folder-preview");
+
 const scriptMessage = document.getElementById("script-message");
 const scriptList = document.getElementById("script-list");
 const scriptCount = document.getElementById("script-count");
@@ -424,56 +431,70 @@ function updateProfile(user) {
  profileElement.appendChild(logout);
 }
 
-function createScriptCard(item) {
+
+function createScriptCard(item, files) {
  const card = document.createElement("article");
  card.className = "saved-script";
 
  const title = document.createElement("h3");
- title.textContent = item.name;
+ title.textContent = "📁 " + item.name;
 
  const description = document.createElement("p");
  description.textContent = item.description || "Sin descripción";
 
- const date = document.createElement("p");
- date.style.marginTop = "7px";
- date.textContent = "Creado: " + new Date(item.created_at).toLocaleDateString("es-CO");
+ const count = document.createElement("p");
+ count.style.marginTop = "7px";
+ count.textContent = files.length + " archivos almacenados";
+
+ const list = document.createElement("div");
+ list.style.cssText = "margin-top:12px;padding:10px;background:#090f0c;border-radius:7px;max-height:180px;overflow:auto";
+
+ if (files.length) {
+  files.forEach(file => {
+   const line = document.createElement("p");
+   line.textContent = "📄 " + file.relative_path;
+   line.style.cssText = "font-size:11px;padding:4px 0;overflow-wrap:anywhere";
+   list.appendChild(line);
+  });
+ } else {
+  list.textContent = "Esta carpeta todavía no tiene archivos registrados.";
+ }
 
  const actions = document.createElement("div");
  actions.className = "script-actions";
 
- const edit = document.createElement("button");
- edit.className = "secondary-action";
- edit.type = "button";
- edit.textContent = "Editar";
- edit.addEventListener("click", async () => {
-  const { data, error } = await supabaseClient
-   .from("user_scripts")
-   .select("*")
-   .eq("id", item.id)
-   .eq("owner_id", currentUser.id)
-   .single();
-
-  if (error) {
-   showMessage("No se pudo abrir el script: " + error.message);
-   return;
-  }
-
-  editingId = data.id;
-  scriptName.value = data.name;
-  scriptDescription.value = data.description || "";
-  scriptCode.value = data.code;
-  document.getElementById("script-form-title").textContent = "Editar script";
-  saveButton.textContent = "Guardar cambios";
-  cancelButton.hidden = false;
-  document.getElementById("scripts").scrollIntoView({ behavior: "smooth" });
- });
-
  const remove = document.createElement("button");
  remove.className = "secondary-action danger-action";
  remove.type = "button";
- remove.textContent = "Eliminar";
+ remove.textContent = "Eliminar carpeta";
  remove.addEventListener("click", async () => {
-  if (!confirm("¿Seguro que quieres eliminar este script?")) return;
+  if (!confirm("¿Seguro que quieres eliminar esta carpeta y todos sus archivos?")) return;
+
+  const { data: storedFiles, error: readError } = await supabaseClient
+   .from("user_script_files")
+   .select("relative_path")
+   .eq("script_id", item.id)
+   .eq("owner_id", currentUser.id);
+
+  if (readError) {
+   showMessage("No se pudieron consultar los archivos: " + readError.message);
+   return;
+  }
+
+  const paths = (storedFiles || []).map(file =>
+   currentUser.id + "/" + item.id + "/" + file.relative_path
+  );
+
+  if (paths.length) {
+   const { error: storageError } = await supabaseClient.storage
+    .from("defendly-scripts")
+    .remove(paths);
+
+   if (storageError) {
+    showMessage("No se pudieron eliminar los archivos: " + storageError.message);
+    return;
+   }
+  }
 
   const { error } = await supabaseClient
    .from("user_scripts")
@@ -482,16 +503,16 @@ function createScriptCard(item) {
    .eq("owner_id", currentUser.id);
 
   if (error) {
-   showMessage("No se pudo eliminar: " + error.message);
+   showMessage("No se pudo eliminar la carpeta: " + error.message);
    return;
   }
 
-  showMessage("Script eliminado correctamente.");
+  showMessage("Carpeta eliminada correctamente.");
   await loadScripts();
  });
 
- actions.append(edit, remove);
- card.append(title, description, date, actions);
+ actions.appendChild(remove);
+ card.append(title, description, count, list, actions);
  return card;
 }
 
@@ -505,13 +526,24 @@ async function loadScripts() {
   .order("created_at", { ascending: false });
 
  if (error) {
-  scriptCount.textContent = "No se pudieron cargar los scripts.";
+  scriptCount.textContent = "No se pudieron cargar las carpetas.";
   showMessage("Error de Supabase: " + error.message);
   return;
  }
 
  const scripts = data || [];
- scriptCount.textContent = scripts.length + (scripts.length === 1 ? " script guardado." : " scripts guardados.");
+ const { data: files, error: filesError } = await supabaseClient
+  .from("user_script_files")
+  .select("script_id,relative_path")
+  .eq("owner_id", currentUser.id);
+
+ if (filesError) {
+  showMessage("Error al consultar archivos: " + filesError.message);
+  return;
+ }
+
+ const allFiles = files || [];
+ scriptCount.textContent = scripts.length + (scripts.length === 1 ? " carpeta guardada." : " carpetas guardadas.");
 
  const stat = document.querySelector(".stats .card .number");
  if (stat) stat.textContent = scripts.length;
@@ -519,69 +551,156 @@ async function loadScripts() {
  if (!scripts.length) {
   const empty = document.createElement("p");
   empty.className = "empty";
-  empty.textContent = "Todavía no tienes scripts. Puedes crear el primero usando el formulario.";
+  empty.textContent = "Todavía no has subido carpetas. Selecciona una carpeta en el formulario para comenzar.";
   scriptList.appendChild(empty);
  } else {
-  scripts.forEach(item => scriptList.appendChild(createScriptCard(item)));
+  scripts.forEach(item => {
+   const ownFiles = allFiles.filter(file => file.script_id === item.id);
+   scriptList.appendChild(createScriptCard(item, ownFiles));
+  });
  }
 
  showMessage("Biblioteca conectada correctamente.");
 }
 
+folderInput.addEventListener("change", () => {
+ const files = Array.from(folderInput.files || []);
+ if (!files.length) {
+  folderPreview.textContent = "No has seleccionado archivos.";
+  return;
+ }
+
+ const total = files.reduce((sum, file) => sum + file.size, 0);
+ const firstPath = files[0].webkitRelativePath || files[0].name;
+ const folderName = firstPath.split("/")[0];
+
+ folderPreview.textContent =
+  "Carpeta: " + folderName + " · " +
+  files.length + " archivos · " +
+  (total / 1024 / 1024).toFixed(2) + " MB";
+});
+
+
 scriptForm.addEventListener("submit", async event => {
  event.preventDefault();
 
  if (!currentUser) {
-  showMessage("Inicia sesión con Discord para guardar scripts.");
+  showMessage("Inicia sesión con Discord para subir carpetas.");
   return;
  }
 
- const name = scriptName.value.trim();
- const description = scriptDescription.value.trim();
- const code = scriptCode.value;
+ const files = Array.from(folderInput.files || []);
+ const firstPath = files[0]?.webkitRelativePath || "";
+ const folderName = firstPath.split("/")[0];
+ const name = folderName || "";
 
- if (!name || !code.trim()) {
-  showMessage("Escribe un nombre y el código del script.");
+ if (!files.length || !name) {
+  showMessage("Selecciona una carpeta que contenga archivos.");
   return;
  }
+
+ if (files.some(file => file.size > 50 * 1024 * 1024)) {
+  showMessage("Hay archivos que superan el límite de 50 MB.");
+  return;
+ }
+
+ const totalSize = files.reduce((sum, file) => sum + file.size, 0);
+ if (totalSize > 200 * 1024 * 1024) {
+  showMessage("La carpeta supera el límite de subida de 200 MB por operación.");
+  return;
+ }
+
+ if (files.length > 500) {
+  showMessage("La carpeta supera el límite de 500 archivos por operación.");
+  return;
+ }
+
+ const safeFiles = files.map(file => {
+  const parts = (file.webkitRelativePath || file.name).split("/");
+  if (parts.length < 2 || parts.some(part => !part || part === "." || part === "..")) {
+   throw new Error("La carpeta contiene una ruta no válida.");
+  }
+  return { file, relativePath: parts.slice(1).join("/") };
+ });
 
  saveButton.disabled = true;
- saveButton.textContent = "Guardando...";
+ saveButton.textContent = "Subiendo carpeta...";
+ showMessage("Preparando la carpeta...");
 
- let result;
+ const { data: script, error: createError } = await supabaseClient
+  .from("user_scripts")
+  .insert({
+   owner_id: currentUser.id,
+   name: name.slice(0, 80),
+   description: "Carpeta subida desde DEFENDLY.",
+   code: "[Archivos guardados en el almacenamiento privado de DEFENDLY]"
+  })
+  .select("id")
+  .single();
 
- if (editingId) {
-  result = await supabaseClient
-   .from("user_scripts")
-   .update({
-    name,
-    description,
-    code,
-    updated_at: new Date().toISOString()
-   })
-   .eq("id", editingId)
-   .eq("owner_id", currentUser.id);
- } else {
-  result = await supabaseClient
-   .from("user_scripts")
-   .insert({
-    owner_id: currentUser.id,
-    name,
-    description,
-    code
-   });
- }
-
- saveButton.disabled = false;
- saveButton.textContent = editingId ? "Guardar cambios" : "＋ Guardar script";
-
- if (result.error) {
-  showMessage("Error al guardar: " + result.error.message);
+ if (createError) {
+  saveButton.disabled = false;
+  saveButton.textContent = "＋ Guardar script";
+  showMessage("No se pudo crear la carpeta: " + createError.message);
   return;
  }
 
- resetForm();
- showMessage("Script guardado correctamente.");
+ const uploadedPaths = [];
+ const metadataRows = [];
+ let uploadError = null;
+
+ for (let i = 0; i < safeFiles.length; i++) {
+  const entry = safeFiles[i];
+  const storagePath = currentUser.id + "/" + script.id + "/" + entry.relativePath;
+
+  showMessage("Subiendo archivo " + (i + 1) + " de " + safeFiles.length + "...");
+
+  const { error } = await supabaseClient.storage
+   .from("defendly-scripts")
+   .upload(storagePath, entry.file, {
+    upsert: false,
+    contentType: entry.file.type || "application/octet-stream"
+   });
+
+  if (error) {
+   uploadError = error;
+   break;
+  }
+
+  uploadedPaths.push(storagePath);
+  metadataRows.push({
+   owner_id: currentUser.id,
+   script_id: script.id,
+   relative_path: entry.relativePath,
+   file_size: entry.file.size,
+   mime_type: entry.file.type || "application/octet-stream"
+  });
+ }
+
+ if (!uploadError) {
+  const { error } = await supabaseClient
+   .from("user_script_files")
+   .insert(metadataRows);
+  if (error) uploadError = error;
+ }
+
+ if (uploadError) {
+  if (uploadedPaths.length) {
+   await supabaseClient.storage.from("defendly-scripts").remove(uploadedPaths);
+  }
+  await supabaseClient.from("user_scripts").delete().eq("id", script.id).eq("owner_id", currentUser.id);
+
+  saveButton.disabled = false;
+  saveButton.textContent = "＋ Guardar script";
+  showMessage("La subida no se completó. " + uploadError.message);
+  return;
+ }
+
+ scriptForm.reset();
+ folderPreview.textContent = "Carpeta subida correctamente.";
+ saveButton.disabled = false;
+ saveButton.textContent = "＋ Guardar script";
+ showMessage("¡Carpeta subida correctamente! Se guardaron " + files.length + " archivos.");
  await loadScripts();
 });
 

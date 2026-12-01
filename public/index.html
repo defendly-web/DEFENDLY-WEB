@@ -710,7 +710,7 @@ document.getElementById("discord-login").addEventListener("click", async functio
  const { error } = await supabaseClient.auth.signInWithOAuth({
   provider: "discord",
   options: {
-   redirectTo: "https://defendly-web.github.io/DEFENDLY-WEB/"
+   redirectTo: "https://defendly-web.github.io/DEFENDLY-WEB/dashboard.html"
   }
  });
  if (error) alert("Error de Discord: " + error.message);
