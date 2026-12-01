@@ -2,934 +2,654 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d12">
 <title>DEFENDLY | Discord Security</title>
-<meta name="description" content="DEFENDLY: seguridad y protección para comunidades de Discord.">
+<meta name="description" content="Protege y administra tu comunidad de Discord con DEFENDLY.">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
 :root{
- --bg:#08090b;
- --panel:#101216;
- --panel2:#14171c;
- --line:#252a32;
- --red:#d93646;
- --gold:#d9b875;
- --white:#f5f6f8;
- --muted:#9299a5;
- --ice:#b9e8ff;
+ --bg:#090d12;
+ --panel:#101720;
+ --panel2:#141e29;
+ --line:#263442;
+ --accent:#70d6b0;
+ --accent2:#42b994;
+ --white:#f3f7fa;
+ --muted:#98a8b5;
 }
-
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-
 body{
  background:var(--bg);
  color:var(--white);
  font-family:Inter,Arial,sans-serif;
  overflow-x:hidden;
 }
-
 body:before{
  content:"";
  position:fixed;
  inset:0;
- pointer-events:none;
  z-index:-1;
- background:
- radial-gradient(ellipse at 50% 35%,#671c291b,transparent 48%),
- linear-gradient(180deg,#08090b,#0b0c10 55%,#08090b);
-}
-
-a{color:inherit}
-
-/* LUCES NAVIDEÑAS */
-.lights{
- position:absolute;
- top:0;
- left:0;
- width:100%;
- height:65px;
- z-index:20;
  pointer-events:none;
+ background:
+ radial-gradient(ellipse at 50% 0%,#164b3b30,transparent 50%),
+ linear-gradient(180deg,#090d12,#0b1118);
 }
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
 
-.wire{
- position:absolute;
- top:-20px;
- left:-2%;
- width:104%;
- height:62px;
- border-bottom:2px solid #64616a;
- border-radius:0 0 50% 50%;
-}
-
-.bulbs{
- position:absolute;
- top:20px;
- left:2%;
- width:96%;
- display:flex;
- justify-content:space-between;
-}
-
-.bulb{
- width:12px;
- height:19px;
- border-radius:45% 45% 50% 50%;
- position:relative;
- animation:blink 2s infinite alternate;
- box-shadow:0 0 15px currentColor;
-}
-
-.bulb:before{
- content:"";
- position:absolute;
- width:7px;
- height:5px;
- background:#777;
- top:-4px;
- left:2px;
- border-radius:2px;
-}
-
-.bulb:nth-child(4n+1){background:#e53946;color:#e53946}
-.bulb:nth-child(4n+2){background:#f2cf79;color:#f2cf79;animation-delay:.4s}
-.bulb:nth-child(4n+3){background:#eaf7ff;color:#eaf7ff;animation-delay:.8s}
-.bulb:nth-child(4n){background:#9bdcff;color:#9bdcff;animation-delay:1.2s}
-
-@keyframes blink{
- from{opacity:.55;filter:brightness(.75)}
- to{opacity:1;filter:brightness(1.7)}
-}
-
-/* NAVEGACIÓN */
+/* NAV */
 nav{
- height:88px;
+ height:78px;
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:#090d12eF;
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid #ffffff12;
+}
+.nav-inner{
+ height:100%;
  display:flex;
  align-items:center;
  justify-content:space-between;
- padding:0 8%;
- border-bottom:1px solid #ffffff0d;
- background:#090a0de8;
- position:relative;
- z-index:5;
- backdrop-filter:blur(14px);
 }
-
-.brand{
- display:flex;
- align-items:center;
- gap:12px;
- text-decoration:none;
-}
-
-.brand-logo{
- width:43px;
- height:43px;
- object-fit:contain;
- filter:drop-shadow(0 0 10px #b9c8dc44);
-}
-
-.brand-name{
- font-size:21px;
- font-weight:900;
- letter-spacing:3px;
-}
-
-.brand-name span{color:var(--red)}
-
-.nav-links{
- display:flex;
- align-items:center;
- gap:28px;
-}
-
-.nav-links a{
- color:#a5a9b1;
- text-decoration:none;
- font-size:13px;
- transition:.2s;
-}
-
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:43px;height:43px;object-fit:contain}
+.brand strong{font-size:19px;letter-spacing:2px}
+.brand strong span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{font-size:13px;color:#aab7c2;transition:.2s}
 .nav-links a:hover{color:white}
-
-.nav-access{
- border:1px solid #444b56;
- padding:12px 17px;
+.nav-login{
+ border:1px solid #426c60;
+ background:#70d6b010;
+ color:var(--accent)!important;
+ padding:11px 17px;
  border-radius:7px;
- color:white!important;
- background:#ffffff08;
 }
 
 /* HERO */
 .hero{
- max-width:1250px;
- min-height:690px;
- margin:auto;
- padding:115px 7% 100px;
+ min-height:590px;
  display:grid;
- grid-template-columns:1.05fr .95fr;
+ grid-template-columns:1fr .9fr;
  align-items:center;
  gap:55px;
- position:relative;
+ padding-top:75px;
+ padding-bottom:75px;
 }
-
-.hero-copy{position:relative;z-index:2}
-
-.eyebrow{
+.badge{
  display:inline-flex;
  align-items:center;
  gap:9px;
- color:#e6c887;
- background:#d9b8750c;
- border:1px solid #d9b87535;
- padding:9px 14px;
- border-radius:5px;
- font-size:10px;
- font-weight:700;
- letter-spacing:2px;
+ padding:8px 12px;
+ border:1px solid #70d6b044;
+ border-radius:30px;
+ background:#70d6b00c;
+ color:var(--accent);
+ font-size:11px;
+ letter-spacing:1.2px;
 }
-
-.eyebrow i{
- width:7px;
- height:7px;
- background:#d9b875;
- border-radius:50%;
- box-shadow:0 0 12px #d9b875;
+.badge i{
+ width:7px;height:7px;border-radius:50%;
+ background:var(--accent);
+ box-shadow:0 0 12px var(--accent);
 }
-
 h1{
- margin:27px 0 20px;
- font-size:clamp(48px,6.4vw,83px);
- line-height:1.02;
- letter-spacing:-3px;
- font-weight:900;
+ font-size:clamp(42px,6vw,72px);
+ line-height:1.04;
+ letter-spacing:-2.8px;
+ margin:25px 0 20px;
 }
-
-h1 span{
- color:var(--red);
- display:block;
-}
-
-.hero-copy p{
- color:var(--muted);
+h1 span{color:var(--accent)}
+.hero-copy>p{
  max-width:520px;
+ color:var(--muted);
  line-height:1.9;
  font-size:15px;
 }
-
-.actions{
- display:flex;
- align-items:center;
- gap:13px;
- flex-wrap:wrap;
- margin-top:34px;
-}
-
 .btn{
  display:inline-flex;
- align-items:center;
  justify-content:center;
+ align-items:center;
  gap:10px;
- min-height:51px;
- padding:0 21px;
- border-radius:6px;
- text-decoration:none;
- font-size:12px;
+ padding:15px 21px;
+ border-radius:7px;
  font-weight:800;
+ font-size:12px;
  letter-spacing:.5px;
- transition:.25s;
+ transition:.2s;
  cursor:pointer;
 }
-
 .btn:hover{transform:translateY(-3px)}
-
-.primary{
- background:var(--red);
- color:white;
- box-shadow:0 8px 30px #d9364630;
- border:1px solid #f05b69;
+.btn-primary{
+ color:#07130f;
+ background:var(--accent);
+ box-shadow:0 8px 30px #70d6b026;
+ border:1px solid #9aefd0;
 }
-
-.primary:hover{
- background:#ec4656;
- box-shadow:0 10px 35px #d9364650;
-}
-
-.secondary{
- color:#e6e8ed;
- border:1px solid #343943;
- background:#ffffff06;
-}
-
-.secondary:hover{border-color:#858b98}
-
-.discord-icon{width:19px;height:19px}
-
-.hero-note{
- margin-top:18px;
- color:#686f7b;
- font-size:11px;
-}
+.hero-actions{margin-top:30px}
+.hero-note{font-size:11px;color:#71818e;margin-top:15px}
 
 /* PANEL VISUAL */
-.visual{
+.preview{
  position:relative;
- min-width:0;
+ border:1px solid #31433f;
+ background:linear-gradient(145deg,#17231f,#101720 65%);
+ border-radius:14px;
+ padding:23px;
+ box-shadow:0 30px 90px #0008,0 0 60px #70d6b00b;
 }
-
-.visual-glow{
+.preview:before{
+ content:"";
  position:absolute;
- width:360px;
- height:360px;
- top:50%;
- left:50%;
- transform:translate(-50%,-50%);
- background:#a322382b;
- filter:blur(100px);
+ width:220px;height:220px;
+ top:15%;left:25%;
+ background:#39b98c20;
+ filter:blur(80px);
  pointer-events:none;
 }
-
-.console{
+.preview-top,.preview-brand,.preview-status{
+ display:flex;align-items:center;justify-content:space-between;
  position:relative;
- background:linear-gradient(145deg,#171a20,#0d0f13);
- border:1px solid #303640;
- border-radius:13px;
- overflow:hidden;
- box-shadow:0 30px 100px #0009,0 0 60px #a3223810;
- transform:perspective(1000px) rotateY(-3deg);
 }
-
-.console-top{
- height:48px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 17px;
- border-bottom:1px solid #ffffff10;
- background:#ffffff04;
-}
-
-.dots{display:flex;gap:6px}
-.dots i{
- width:7px;height:7px;border-radius:50%;
- background:#535965;
-}
-.dots i:first-child{background:#e05c65}
-.dots i:nth-child(2){background:#dfbd70}
-.dots i:nth-child(3){background:#79b98c}
-
-.console-label{
- color:#858d99;
- font-size:10px;
- letter-spacing:1px;
-}
-
-.console-content{padding:25px}
-
-.console-brand{
- display:flex;
- align-items:center;
- gap:13px;
- padding-bottom:23px;
+.preview-top{
+ padding-bottom:17px;
  border-bottom:1px solid #ffffff12;
-}
-
-.console-logo{
- width:48px;
- height:48px;
- object-fit:contain;
-}
-
-.console-brand strong{
- display:block;
- font-size:15px;
- letter-spacing:2px;
-}
-
-.console-brand small{
- display:block;
- margin-top:5px;
- color:#747c88;
+ color:#82918f;
  font-size:10px;
-}
-
-.status{
- margin-left:auto;
- color:#80d9a0;
- background:#80d9a012;
- border:1px solid #80d9a02b;
- padding:7px 9px;
- border-radius:4px;
- font-size:9px;
-}
-
-.console-title{
- margin:24px 0 15px;
- color:#dce0e8;
- font-size:12px;
- font-weight:700;
-}
-
-.terminal{
- background:#090b0f;
- border:1px solid #252a33;
- border-radius:7px;
- padding:17px;
- font-family:monospace;
- font-size:11px;
- line-height:2.2;
- color:#929ba8;
-}
-
-.terminal .green{color:#85d8a1}
-.terminal .red{color:#e77982}
-.terminal .gold{color:#e5c17c}
-.terminal .dim{color:#555e6c}
-
-.console-bottom{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin-top:13px;
-}
-
-.mini-card{
- border:1px solid #ffffff12;
- background:#ffffff04;
- padding:14px;
- border-radius:6px;
-}
-
-.mini-card small{
- display:block;
- color:#777f8b;
- font-size:9px;
  letter-spacing:1px;
 }
-
-.mini-card strong{
- display:block;
- margin-top:8px;
- font-size:14px;
+.preview-brand{justify-content:flex-start;gap:13px;padding:22px 0}
+.preview-brand img{width:49px;height:49px;object-fit:contain}
+.preview-brand strong{display:block;letter-spacing:2px}
+.preview-brand small{display:block;color:#84958f;margin-top:5px;font-size:10px}
+.online{
+ margin-left:auto;
+ color:var(--accent);
+ background:#70d6b012;
+ border:1px solid #70d6b044;
+ padding:7px 9px;
+ border-radius:5px;
+ font-size:9px;
 }
-
-/* SECCIÓN INFORMATIVA */
-.intro{
- padding:90px 8%;
- text-align:center;
- border-top:1px solid #ffffff0b;
- border-bottom:1px solid #ffffff0b;
- background:linear-gradient(180deg,#ffffff02,#ffffff00);
+.preview h3{font-size:12px;margin:8px 0 13px}
+.terminal{
+ background:#090f12;
+ border:1px solid #273b35;
+ border-radius:8px;
+ padding:17px;
+ color:#9aaca6;
+ font:11px/2 monospace;
+ overflow-wrap:anywhere;
 }
+.green{color:#7ce0b5}
+.dim{color:#586b65}
+.preview-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;
+}
+.preview-stat{
+ background:#ffffff05;
+ border:1px solid #ffffff12;
+ border-radius:7px;padding:14px;
+}
+.preview-stat small{font-size:9px;color:#85958f;letter-spacing:1px}
+.preview-stat strong{display:block;margin-top:8px;font-size:14px}
 
-.intro-label{
- color:var(--gold);
+/* GENERAL SECTIONS */
+section{scroll-margin-top:90px}
+.section{
+ padding:95px 0;
+ border-top:1px solid #ffffff0c;
+}
+.section-head{text-align:center;margin:0 auto 45px;max-width:660px}
+.kicker{
+ color:var(--accent);
  font-size:10px;
- letter-spacing:3px;
- font-weight:700;
+ font-weight:800;
+ letter-spacing:2.5px;
 }
-
-.intro h2{
- margin:17px 0;
- font-size:clamp(27px,4vw,42px);
- letter-spacing:-1px;
+.section-head h2{
+ font-size:clamp(29px,4vw,43px);
+ letter-spacing:-1.4px;
+ margin:15px 0;
 }
+.section-head p{color:var(--muted);font-size:14px;line-height:1.8}
 
-.intro p{
- color:var(--muted);
- max-width:650px;
- margin:auto;
- line-height:1.9;
- font-size:14px;
+/* STATS */
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+ margin-top:30px;
 }
-
-/* ACCESO */
-.access-section{
- padding:90px 7%;
+.stat{
+ background:#ffffff05;
+ border:1px solid var(--line);
+ border-radius:9px;
+ padding:19px;
  text-align:center;
 }
+.stat strong{display:block;font-size:23px;color:var(--accent)}
+.stat span{display:block;font-size:11px;color:var(--muted);margin-top:7px}
 
-.access-box{
- max-width:850px;
- margin:auto;
- padding:55px 25px;
- background:linear-gradient(145deg,#17191f,#0d0f13);
- border:1px solid #303640;
- border-radius:12px;
- position:relative;
- overflow:hidden;
+/* FEATURES */
+.feature-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.feature{
+ background:linear-gradient(145deg,#141e28,#0e151d);
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:25px;
+ transition:.25s;
+}
+.feature:hover{border-color:#70d6b077;transform:translateY(-4px)}
+.feature-icon{
+ width:39px;height:39px;
+ display:grid;place-items:center;
+ background:#70d6b015;
+ border:1px solid #70d6b033;
+ border-radius:9px;
+ color:var(--accent);
+ font-size:18px;
+ margin-bottom:19px;
+}
+.feature h3{font-size:15px;margin-bottom:10px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.8}
+
+/* HOW IT WORKS */
+.steps{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+.step{
+ padding:25px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:#ffffff04;
+}
+.step-number{
+ color:var(--accent);
+ font-size:28px;
+ font-weight:900;
+ margin-bottom:20px;
+}
+.step h3{font-size:15px;margin-bottom:10px}
+.step p{font-size:12px;line-height:1.8;color:var(--muted)}
+
+/* PLANS */
+.plans{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+.plan{
+ border:1px solid var(--line);
+ background:linear-gradient(150deg,#141e28,#0d141c);
+ border-radius:11px;
+ padding:27px;
+}
+.plan.featured{border-color:#70d6b088;box-shadow:0 0 35px #70d6b00b}
+.plan-label{font-size:11px;color:var(--accent);letter-spacing:1px;font-weight:800}
+.plan h3{font-size:25px;margin:14px 0}
+.plan p{font-size:12px;color:var(--muted);line-height:1.8}
+.plan ul{list-style:none;margin-top:22px}
+.plan li{
+ font-size:12px;color:#c3d0d8;padding:10px 0;
+ border-top:1px solid #ffffff0c;
+}
+.plan li:before{content:"✓";color:var(--accent);margin-right:10px}
+.plan .soon{
+ display:inline-block;
+ margin-top:20px;
+ color:#aebbc4;
+ border:1px solid var(--line);
+ border-radius:6px;
+ padding:10px 13px;
+ font-size:10px;
 }
 
-.access-box:before{
- content:"";
- position:absolute;
- width:260px;
- height:260px;
- top:-180px;
- left:calc(50% - 130px);
- background:#d93646;
- filter:blur(100px);
- opacity:.2;
+/* FAQ */
+.faq{max-width:780px;margin:auto}
+details{
+ border:1px solid var(--line);
+ background:#ffffff04;
+ border-radius:8px;
+ padding:18px 20px;
+ margin-bottom:10px;
 }
+summary{cursor:pointer;font-size:13px;font-weight:700}
+details p{color:var(--muted);font-size:12px;line-height:1.8;margin-top:13px}
 
-.access-box>*{position:relative}
-
-.access-box h2{
- font-size:clamp(27px,4vw,39px);
- margin-bottom:13px;
+/* FINAL CTA */
+.final-box{
+ text-align:center;
+ padding:60px 25px;
+ border:1px solid #70d6b044;
+ border-radius:13px;
+ background:radial-gradient(ellipse at 50% 0%,#70d6b016,transparent 70%),#101820;
 }
+.final-box h2{font-size:clamp(27px,4vw,39px);margin:15px 0}
+.final-box p{color:var(--muted);font-size:13px;margin-bottom:24px}
 
-.access-box p{
- color:var(--muted);
- font-size:14px;
- line-height:1.8;
- margin-bottom:25px;
-}
-
-/* PIE */
+/* FOOTER */
 footer{
- border-top:1px solid #ffffff10;
- padding:30px 20px 130px;
- text-align:center;
- color:#717783;
- font-size:12px;
+ border-top:1px solid #ffffff12;
+ padding:30px 0;
+ color:#7f909b;
+ font-size:11px;
 }
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer strong{color:var(--accent)}
 
-footer span{color:var(--red)}
-
-/* MUÑECOS DE NIEVE */
-.snowmen{
- position:relative;
- display:flex;
- justify-content:space-around;
- align-items:flex-end;
- gap:20px;
- padding:20px 7% 30px;
- margin-top:-105px;
- pointer-events:none;
-}
-
-.snowman{
- position:relative;
- width:85px;
- height:125px;
- animation:bob 3.5s ease-in-out infinite;
- filter:drop-shadow(0 8px 9px #0008);
-}
-
-.snowman:nth-child(2){animation-delay:.8s;transform:scale(1.12)}
-.snowman:nth-child(3){animation-delay:1.5s;transform:scale(.9)}
-
-@keyframes bob{
- 0%,100%{translate:0 0}
- 50%{translate:0 -7px}
-}
-
-.body-snow{
- position:absolute;
- bottom:0;
- left:9px;
- width:69px;
- height:70px;
- border-radius:50%;
- background:radial-gradient(circle at 30% 22%,#fff 0,#f0f5f8 48%,#aab9c8 100%);
- box-shadow:inset -9px -7px 0 #aab9c855;
-}
-
-.head-snow{
- position:absolute;
- z-index:2;
- bottom:58px;
- left:19px;
- width:51px;
- height:51px;
- border-radius:50%;
- background:radial-gradient(circle at 32% 25%,#fff,#e4edf3 70%,#aab9c8);
- box-shadow:inset -5px -4px 0 #aab9c855;
-}
-
-.eye{
- position:absolute;
- top:17px;
- width:5px;
- height:5px;
- border-radius:50%;
- background:#18202a;
-}
-
-.eye.left{left:14px}
-.eye.right{right:14px}
-
-.nose{
- position:absolute;
- top:24px;
- left:23px;
- width:16px;
- height:6px;
- background:#ed8c38;
- border-radius:5px;
- transform:rotate(12deg);
-}
-
-.smile{
- position:absolute;
- top:33px;
- left:19px;
- width:14px;
- height:7px;
- border-bottom:2px dotted #45515e;
- border-radius:50%;
-}
-
-.hat{
- position:absolute;
- z-index:4;
- bottom:103px;
- left:21px;
- width:48px;
- height:19px;
- background:#a92c3b;
- border-radius:4px 4px 1px 1px;
-}
-
-.hat:before{
- content:"";
- position:absolute;
- bottom:15px;
- left:9px;
- width:30px;
- height:20px;
- background:#bd3444;
- border-radius:5px 5px 0 0;
-}
-
-.hat:after{
- content:"";
- position:absolute;
- width:10px;
- height:10px;
- background:#fff;
- border-radius:50%;
- top:-25px;
- left:19px;
-}
-
-.scarf{
- position:absolute;
- z-index:3;
- bottom:59px;
- left:14px;
- width:62px;
- height:9px;
- background:#bd3444;
- border-radius:5px;
-}
-
-.scarf:after{
- content:"";
- position:absolute;
- left:10px;
- top:5px;
- width:11px;
- height:22px;
- background:#a92c3b;
- border-radius:0 0 5px 5px;
-}
-
-.buttons-snow{
- position:absolute;
- z-index:3;
- bottom:21px;
- left:40px;
- display:flex;
- flex-direction:column;
- gap:9px;
-}
-
-.buttons-snow i{
- width:6px;
- height:6px;
- background:#364352;
- border-radius:50%;
-}
-
-.arm{
- position:absolute;
- z-index:1;
- width:29px;
- height:3px;
- top:66px;
- background:#76513a;
- transform:rotate(-25deg);
- left:-9px;
-}
-
-.arm.right{
- left:auto;
- right:-8px;
- transform:rotate(25deg);
-}
-
-/* NIEVE */
+/* SNOW */
 .snow{
- position:fixed;
- inset:0;
- pointer-events:none;
- overflow:hidden;
- z-index:10;
+ position:fixed;inset:0;overflow:hidden;
+ pointer-events:none;z-index:30;
 }
-
 .flake{
- position:absolute;
- top:-25px;
- color:#e6f6ff;
- text-shadow:0 0 8px #b8eaff;
- opacity:.65;
+ position:absolute;top:-30px;
+ color:#dceeff;
+ opacity:.58;
+ text-shadow:0 0 9px #b8eaff;
  animation:fall linear infinite;
 }
-
 @keyframes fall{
- to{transform:translate3d(45px,110vh,0) rotate(360deg)}
+ to{transform:translate3d(35px,110vh,0) rotate(360deg)}
 }
-
-.flake:nth-child(1){left:5%;font-size:13px;animation-duration:12s}
-.flake:nth-child(2){left:15%;font-size:18px;animation-duration:16s;animation-delay:2s}
-.flake:nth-child(3){left:27%;font-size:11px;animation-duration:14s;animation-delay:5s}
-.flake:nth-child(4){left:39%;font-size:16px;animation-duration:18s;animation-delay:1s}
-.flake:nth-child(5){left:51%;font-size:12px;animation-duration:13s;animation-delay:4s}
-.flake:nth-child(6){left:64%;font-size:19px;animation-duration:17s;animation-delay:3s}
-.flake:nth-child(7){left:76%;font-size:12px;animation-duration:15s;animation-delay:6s}
-.flake:nth-child(8){left:88%;font-size:17px;animation-duration:19s;animation-delay:2s}
-
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
 @media(max-width:850px){
- .hero{
-  grid-template-columns:1fr;
-  text-align:center;
-  padding-top:105px;
-  gap:55px;
- }
- .hero-copy p{margin:auto}
- .actions{justify-content:center}
- .visual{max-width:570px;width:100%;margin:auto}
- .console{transform:none}
+ .hero{grid-template-columns:1fr;padding-top:65px;gap:40px}
+ .hero-copy{text-align:center}
+ .hero-copy>p{margin:auto}
+ .feature-grid{grid-template-columns:repeat(2,1fr)}
+ .nav-links{gap:13px}
 }
-
 @media(max-width:600px){
- nav{height:75px;padding:0 5%}
- .brand-logo{width:36px;height:36px}
- .brand-name{font-size:17px;letter-spacing:2px}
- .nav-links{gap:10px}
- .nav-links a{font-size:11px}
- .nav-links a:first-child{display:none}
- .nav-access{padding:10px}
- .hero{padding:100px 6% 75px;min-height:auto}
- h1{font-size:49px;letter-spacing:-2px}
- .hero-copy p{font-size:14px}
- .actions{flex-direction:column}
- .btn{width:100%;max-width:310px}
- .console-content{padding:16px}
+ nav{height:69px}
+ .brand img{width:36px;height:36px}
+ .brand strong{font-size:16px}
+ .nav-links a:not(.nav-login){display:none}
+ .nav-login{padding:10px 12px;font-size:11px}
+ .hero{padding-top:65px;padding-bottom:60px}
+ h1{font-size:46px;letter-spacing:-2px}
+ .hero-copy>p{font-size:13px}
+ .hero-actions .btn{width:100%}
+ .preview{padding:16px}
  .terminal{font-size:9px;padding:12px}
- .intro{padding:70px 7%}
- .access-section{padding:65px 6%}
- .access-box{padding:40px 18px}
- .snowmen{padding-left:2%;padding-right:2%;margin-top:-85px}
- .snowman{scale:.78}
- .snowman:nth-child(2){scale:.9}
- footer{padding-bottom:115px}
+ .section{padding:70px 0}
+ .feature-grid,.steps,.plans{grid-template-columns:1fr}
+ .stats{gap:7px}
+ .stat{padding:13px 5px}
+ .stat strong{font-size:19px}
+ .stat span{font-size:9px}
+ .footer-inner{flex-direction:column;text-align:center}
 }
 </style>
 </head>
 
 <body>
-
-<div class="lights" aria-hidden="true">
- <div class="wire"></div>
- <div class="bulbs">
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
- </div>
-</div>
-
 <nav>
- <a class="brand" href="#">
-  <img class="brand-logo"
-   src="https://i.ibb.co/gM2MJLBx/file-00000000cb74821297a50f255927f6a2.png"
-   alt="DEFENDLY">
-  <span class="brand-name">DEFEND<span>LY</span></span>
- </a>
-
- <div class="nav-links">
-  <a href="#inicio">Inicio</a>
-  <a href="#acceso">Acceso</a>
-  <a class="nav-access" href="#acceso">Panel de control ↗</a>
+ <div class="container nav-inner">
+  <a class="brand" href="#inicio">
+   <img src="https://i.ibb.co/gM2MJLBx/file-00000000cb74821297a50f255927f6a2.png" alt="DEFENDLY">
+   <strong>DEFEND<span>LY</span></strong>
+  </a>
+  <div class="nav-links">
+   <a href="#caracteristicas">Características</a>
+   <a href="#funcionamiento">Cómo funciona</a>
+   <a href="#planes">Planes</a>
+   <a href="#faq">Soporte</a>
+   <a class="nav-login" href="#acceso">Acceder</a>
+  </div>
  </div>
 </nav>
 
-<header class="hero" id="inicio">
+<main>
+<header class="container hero" id="inicio">
  <div class="hero-copy">
-  <div class="eyebrow"><i></i> DISCORD SECURITY SYSTEM</div>
-
-  <h1>YOUR SERVER.<span>YOUR CONTROL.</span></h1>
-
+  <div class="badge"><i></i> DISCORD SECURITY SYSTEM</div>
+  <h1>Tu comunidad.<br><span>Tu protección.</span></h1>
   <p>
-   Lleva la seguridad de tu comunidad de Discord a otro nivel.
-   Administra DEFENDLY desde una experiencia centralizada,
-   moderna y diseñada para mantener todo bajo control.
+   Administra y protege tu servidor de Discord con DEFENDLY.
+   Herramientas de seguridad, moderación y control en una sola plataforma.
   </p>
-
-  <div class="actions">
-   <a class="btn primary" href="#acceso">
-    <svg class="discord-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-     <path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.7a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.5-2.8c.5-4.8-.8-8.9-3.2-12.4ZM8.6 14.9c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.8 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/>
-    </svg>
-    ACCEDER CON CUENTA DE DISCORD
-   </a>
-   <a class="btn secondary"
-    href="https://discord.com/oauth2/authorize?client_id=1575027757992251453&permissions=1099511720976&scope=bot%20applications.commands">
-    INVITAR BOT ↗
-   </a>
+  <div class="hero-actions">
+   <a class="btn btn-primary" href="#acceso">ACCEDER CON DISCORD ↗</a>
   </div>
-
-  <div class="hero-note">Acceso al panel · DEFENDLY</div>
+  <div class="hero-note">Seguridad y administración para comunidades de Discord.</div>
  </div>
 
- <div class="visual">
-  <div class="visual-glow"></div>
-  <div class="console">
-   <div class="console-top">
-    <div class="dots"><i></i><i></i><i></i></div>
-    <span class="console-label">DEFENDLY / SYSTEM</span>
-   </div>
-
-   <div class="console-content">
-    <div class="console-brand">
-     <img class="console-logo"
-      src="https://i.ibb.co/gM2MJLBx/file-00000000cb74821297a50f255927f6a2.png"
-      alt="Logo DEFENDLY">
-     <div>
-      <strong>DEFENDLY</strong>
-      <small>SECURITY INTERFACE</small>
-     </div>
-     <span class="status">● SYSTEM</span>
-    </div>
-
-    <div class="console-title">Vista del sistema</div>
-
-    <div class="terminal">
-     <div><span class="green">defendly@system</span><span class="dim">:~$</span> initialize</div>
-     <div class="gold">Loading DEFENDLY interface...</div>
-     <div><span class="green">[OK]</span> Core system initialized</div>
-     <div><span class="green">[OK]</span> Discord connection module</div>
-     <div><span class="green">[OK]</span> Security interface loaded</div>
-     <div><span class="red">[--]</span> Awaiting dashboard access</div>
-     <div class="dim">--------------------------------</div>
-     <div><span class="green">defendly@system</span><span class="dim">:~$</span> <span class="gold">_</span></div>
-    </div>
-
-    <div class="console-bottom">
-     <div class="mini-card">
-      <small>PLATAFORMA</small>
-      <strong>Discord</strong>
-     </div>
-     <div class="mini-card">
-      <small>INTERFAZ</small>
-      <strong>DEFENDLY</strong>
-     </div>
-    </div>
-   </div>
+ <div class="preview">
+  <div class="preview-top">
+   <span>DEFENDLY / DASHBOARD</span>
+   <span>INTERFACE 1.0</span>
+  </div>
+  <div class="preview-brand">
+   <img src="https://i.ibb.co/gM2MJLBx/file-00000000cb74821297a50f255927f6a2.png" alt="">
+   <div><strong>DEFENDLY</strong><small>SECURITY CONTROL CENTER</small></div>
+   <span class="online">● SYSTEM</span>
+  </div>
+  <h3>Vista del sistema</h3>
+  <div class="terminal">
+   <div><span class="green">defendly@system</span><span class="dim">:~$</span> status</div>
+   <div><span class="green">[OK]</span> Security interface loaded</div>
+   <div><span class="green">[OK]</span> Moderation modules ready</div>
+   <div><span class="green">[OK]</span> Protection tools configured</div>
+   <div><span class="dim">[--] Discord authentication pending</span></div>
+   <div><span class="green">defendly@system</span><span class="dim">:~$</span> <span class="green">_</span></div>
+  </div>
+  <div class="preview-grid">
+   <div class="preview-stat"><small>PLATAFORMA</small><strong>Discord</strong></div>
+   <div class="preview-stat"><small>SISTEMA</small><strong>DEFENDLY</strong></div>
   </div>
  </div>
 </header>
 
-<section class="intro">
- <div class="intro-label">DEFENDLY EXPERIENCE</div>
- <h2>Control centralizado.<br>Una experiencia diferente.</h2>
- <p>
-  Una interfaz creada para que administrar tu comunidad sea
-  más sencillo. Accede a tu espacio de DEFENDLY y gestiona
-  tu experiencia desde un solo lugar.
- </p>
-</section>
-
-<section class="access-section" id="acceso">
- <div class="access-box">
-  <div class="intro-label">TU PANEL TE ESPERA</div>
-  <h2>Entra a DEFENDLY.</h2>
-  <p>Inicia sesión con tu cuenta de Discord para acceder al panel de control.</p>
-  <a class="btn primary" href="#" id="discord-login">
-   <svg class="discord-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.6 1.2a16.8 16.8 0 0 0-5.2 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.7a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.5-2.8c.5-4.8-.8-8.9-3.2-12.4ZM8.6 14.9c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.8 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/>
-   </svg>
-   ACCEDER CON CUENTA DE DISCORD
-  </a>
+<section class="container" aria-label="Estadísticas">
+ <div class="stats">
+  <div class="stat"><strong>—</strong><span>Servidores conectados</span></div>
+  <div class="stat"><strong>24/7</strong><span>Protección diseñada para tu comunidad</span></div>
+  <div class="stat"><strong>Discord</strong><span>Plataforma compatible</span></div>
  </div>
 </section>
+
+<section class="section" id="caracteristicas">
+ <div class="container">
+  <div class="section-head">
+   <div class="kicker">CARACTERÍSTICAS</div>
+   <h2>Todo bajo control.</h2>
+   <p>Herramientas para mantener tu servidor organizado, protegido y fácil de administrar.</p>
+  </div>
+  <div class="feature-grid">
+   <article class="feature">
+    <div class="feature-icon">⌁</div>
+    <h3>Anti-Raid</h3>
+    <p>Herramientas para detectar entradas masivas y proteger tu comunidad.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">↗</div>
+    <h3>Anti-Link</h3>
+    <p>Control de enlaces y protección frente a mensajes no permitidos.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">≋</div>
+    <h3>Anti-Spam</h3>
+    <p>Moderación automática para ayudar a mantener los canales limpios.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">▣</div>
+    <h3>Sistema de tickets</h3>
+    <p>Organiza las solicitudes de ayuda de los miembros de tu servidor.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">⌘</div>
+    <h3>Moderación</h3>
+    <p>Herramientas para administrar mensajes y mantener el orden.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">◉</div>
+    <h3>Registros</h3>
+    <p>Centraliza los avisos y eventos importantes de tu comunidad.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="funcionamiento">
+ <div class="container">
+  <div class="section-head">
+   <div class="kicker">CÓMO FUNCIONA</div>
+   <h2>Empieza en tres pasos.</h2>
+   <p>Una experiencia sencilla para comenzar a administrar la seguridad de tu servidor.</p>
+  </div>
+  <div class="steps">
+   <article class="step">
+    <div class="step-number">01</div>
+    <h3>Invita DEFENDLY</h3>
+    <p>Añade el bot a tu servidor de Discord y configura los permisos necesarios.</p>
+   </article>
+   <article class="step">
+    <div class="step-number">02</div>
+    <h3>Configura la protección</h3>
+    <p>Activa las herramientas que necesita tu comunidad y configura sus canales.</p>
+   </article>
+   <article class="step">
+    <div class="step-number">03</div>
+    <h3>Administra tu comunidad</h3>
+    <p>Utiliza los comandos y herramientas de DEFENDLY para gestionar tu servidor.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="planes">
+ <div class="container">
+  <div class="section-head">
+   <div class="kicker">PLANES</div>
+   <h2>Elige tu experiencia.</h2>
+   <p>Estamos preparando opciones para comunidades de distintos tamaños.</p>
+  </div>
+  <div class="plans">
+   <article class="plan">
+    <div class="plan-label">PLAN 01</div>
+    <h3>Free</h3>
+    <p>Las herramientas básicas de DEFENDLY.</p>
+    <ul>
+     <li>Funciones básicas del bot</li>
+     <li>Herramientas de moderación disponibles</li>
+     <li>Protección configurable</li>
+    </ul>
+    <span class="soon">Detalles del plan próximamente</span>
+   </article>
+   <article class="plan featured">
+    <div class="plan-label">PLAN 02</div>
+    <h3>Premium</h3>
+    <p>Opciones adicionales para tu comunidad.</p>
+    <ul>
+     <li>Funciones premium en preparación</li>
+     <li>Opciones adicionales de protección</li>
+     <li>Más herramientas de administración</li>
+    </ul>
+    <span class="soon">Próximamente</span>
+   </article>
+   <article class="plan">
+    <div class="plan-label">PLAN 03</div>
+    <h3>Premium Plus</h3>
+    <p>Una experiencia ampliada para comunidades.</p>
+    <ul>
+     <li>Funciones avanzadas en preparación</li>
+     <li>Herramientas adicionales</li>
+     <li>Opciones ampliadas de configuración</li>
+    </ul>
+    <span class="soon">Próximamente</span>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="faq">
+ <div class="container">
+  <div class="section-head">
+   <div class="kicker">PREGUNTAS FRECUENTES</div>
+   <h2>¿Tienes alguna duda?</h2>
+   <p>Respuestas sobre DEFENDLY y su funcionamiento.</p>
+  </div>
+  <div class="faq">
+   <details>
+    <summary>¿Qué es DEFENDLY?</summary>
+    <p>DEFENDLY es un bot de Discord con herramientas de protección, moderación y administración para comunidades.</p>
+   </details>
+   <details>
+    <summary>¿Cómo añado DEFENDLY a mi servidor?</summary>
+    <p>Debes utilizar el enlace de invitación oficial del bot y autorizar los permisos que necesita.</p>
+   </details>
+   <details>
+    <summary>¿Qué protecciones incluye?</summary>
+    <p>Incluye herramientas como anti-raid, anti-link y anti-spam, además de funciones de moderación.</p>
+   </details>
+   <details>
+    <summary>¿Cómo puedo acceder al panel?</summary>
+    <p>El acceso mediante Discord se habilitará cuando terminemos de configurar el sistema de autenticación.</p>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="acceso">
+ <div class="container">
+  <div class="final-box">
+   <div class="kicker">DEFENDLY SECURITY</div>
+   <h2>Tu comunidad merece protección.</h2>
+   <p>Administra tu servidor con las herramientas de DEFENDLY.</p>
+   <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1575027757992251453&permissions=1099511720976&scope=bot%20applications.commands">
+    INVITAR DEFENDLY ↗
+   </a>
+   <p style="margin-top:16px;margin-bottom:0">
+    <a href="#" id="discord-login" style="color:var(--accent)">Acceder con cuenta de Discord</a>
+   </p>
+  </div>
+ </div>
+</section>
+</main>
 
 <footer>
- © 2026 <span>DEFENDLY</span>. Todos los derechos reservados.
- <br><br>
- <a href="https://discord.gg/8fs7CyUfz" style="color:#9299a5;text-decoration:none">
-  Servidor de soporte ↗
- </a>
+ <div class="container footer-inner">
+  <div>© 2026 <strong>DEFENDLY</strong>. Todos los derechos reservados.</div>
+  <div>Discord Security System · <a href="https://discord.gg/8fs7CyUfz">Comunidad de soporte ↗</a></div>
+ </div>
 </footer>
 
-<div class="snowmen" aria-hidden="true">
- <div class="snowman">
-  <div class="arm"></div><div class="arm right"></div>
-  <div class="body-snow"></div>
-  <div class="head-snow">
-   <i class="eye left"></i><i class="eye right"></i>
-   <i class="nose"></i><i class="smile"></i>
-  </div>
-  <div class="hat"></div><div class="scarf"></div>
-  <div class="buttons-snow"><i></i><i></i></div>
- </div>
-
- <div class="snowman">
-  <div class="arm"></div><div class="arm right"></div>
-  <div class="body-snow"></div>
-  <div class="head-snow">
-   <i class="eye left"></i><i class="eye right"></i>
-   <i class="nose"></i><i class="smile"></i>
-  </div>
-  <div class="hat"></div><div class="scarf"></div>
-  <div class="buttons-snow"><i></i><i></i></div>
- </div>
-
- <div class="snowman">
-  <div class="arm"></div><div class="arm right"></div>
-  <div class="body-snow"></div>
-  <div class="head-snow">
-   <i class="eye left"></i><i class="eye right"></i>
-   <i class="nose"></i><i class="smile"></i>
-  </div>
-  <div class="hat"></div><div class="scarf"></div>
-  <div class="buttons-snow"><i></i><i></i></div>
- </div>
-</div>
-
-<div class="snow" aria-hidden="true">
- <span class="flake">❄</span><span class="flake">❅</span>
- <span class="flake">❄</span><span class="flake">❅</span>
- <span class="flake">❄</span><span class="flake">❅</span>
- <span class="flake">❄</span><span class="flake">❅</span>
-</div>
+<div class="snow" id="snow" aria-hidden="true"></div>
 
 <script>
-document.getElementById("discord-login").addEventListener("click",function(event){
- event.preventDefault();
- alert("El acceso con Discord se activará cuando conectemos el servidor de autenticación.");
+const snow = document.getElementById("snow");
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+ for (let i = 0; i < 48; i++) {
+  const flake = document.createElement("span");
+  flake.className = "flake";
+  flake.textContent = i % 2 ? "❅" : "❄";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (9 + Math.random() * 12) + "px";
+  flake.style.animationDuration = (11 + Math.random() * 15) + "s";
+  flake.style.animationDelay = (-Math.random() * 22) + "s";
+  snow.appendChild(flake);
+ }
+}
+
+document.getElementById("discord-login").addEventListener("click", function(e) {
+ e.preventDefault();
+ alert("El acceso con Discord todavía está en configuración. Se activará cuando conectemos la autenticación segura.");
 });
 </script>
-
 </body>
 </html>
