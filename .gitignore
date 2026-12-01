@@ -5,3 +5,8 @@ node_modules/
 backend/data/
 backend/uploads/
 *.log
+
+# Secretos locales y copias de seguridad
+.session-secret
+backup/
+*.backup.*
