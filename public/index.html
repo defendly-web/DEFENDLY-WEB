@@ -631,7 +631,12 @@ footer strong{color:var(--accent)}
 
 <div class="snow" id="snow" aria-hidden="true"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://clzrlamdgghfyvnxudfh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_i5bVrwCqt3_DepMou7Qrug_D_ujvH_f";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const snow = document.getElementById("snow");
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
  for (let i = 0; i < 48; i++) {
@@ -646,9 +651,15 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
  }
 }
 
-document.getElementById("discord-login").addEventListener("click", function(e) {
+document.getElementById("discord-login").addEventListener("click", async function(e) {
  e.preventDefault();
- alert("El acceso con Discord todavía está en configuración. Se activará cuando conectemos la autenticación segura.");
+ const { error } = await supabaseClient.auth.signInWithOAuth({
+  provider: "discord",
+  options: {
+   redirectTo: "https://defendly-web.github.io/DEFENDLY-WEB/"
+  }
+ });
+ if (error) alert("Error de Discord: " + error.message);
 });
 </script>
 </body>
