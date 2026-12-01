@@ -409,7 +409,16 @@ footer strong{color:var(--accent)}
    <a href="#funcionamiento">Cómo funciona</a>
    <a href="#planes">Planes</a>
    <a href="#faq">Soporte</a>
-   <a class="nav-login" href="#acceso">Acceder</a>
+   <a class="nav-login" href="#acceso" id="nav-login">Acceder</a>
+   <div id="account-profile" style="display:none;align-items:center;gap:10px">
+    <img id="account-avatar" src="" alt="Avatar de Discord"
+     style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)">
+    <span id="account-name" style="font-size:13px;font-weight:600"></span>
+    <button id="account-logout" type="button"
+     style="background:transparent;border:1px solid var(--accent);color:inherit;border-radius:8px;padding:8px 10px;cursor:pointer">
+     Salir
+    </button>
+   </div>
   </div>
  </div>
 </nav>
@@ -650,6 +659,51 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   snow.appendChild(flake);
  }
 }
+
+
+async function updateDiscordProfile(session) {
+ const profile = document.getElementById("account-profile");
+ const login = document.getElementById("nav-login");
+ const heroLogin = document.querySelector('.hero-actions a[href="#acceso"]');
+
+ if (!session) {
+  profile.style.display = "none";
+  if (login) login.style.display = "";
+  if (heroLogin) heroLogin.style.display = "";
+  return;
+ }
+
+ const user = session.user;
+ const metadata = user.user_metadata || {};
+ const name = metadata.full_name || metadata.name || metadata.user_name || "Usuario de Discord";
+ const avatar = metadata.avatar_url || metadata.picture || "";
+
+ document.getElementById("account-name").textContent = name;
+ const avatarElement = document.getElementById("account-avatar");
+
+ if (avatar) {
+  avatarElement.src = avatar;
+ } else {
+  avatarElement.src = "https://cdn.discordapp.com/embed/avatars/0.png";
+ }
+
+ profile.style.display = "flex";
+ if (login) login.style.display = "none";
+ if (heroLogin) heroLogin.style.display = "none";
+}
+
+supabaseClient.auth.getSession().then(({ data }) => {
+ updateDiscordProfile(data.session);
+});
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+ updateDiscordProfile(session);
+});
+
+document.getElementById("account-logout").addEventListener("click", async () => {
+ const { error } = await supabaseClient.auth.signOut();
+ if (error) alert("No se pudo cerrar sesión: " + error.message);
+});
 
 document.getElementById("discord-login").addEventListener("click", async function(e) {
  e.preventDefault();
